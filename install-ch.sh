@@ -23,4 +23,4 @@ rm -rf /var/lib/apt/lists/*
 
 clickhouse-client --version
 
-apt-get remove -y apt-transport-https ca-certificates
+apt-get remove -y apt-transport-https
