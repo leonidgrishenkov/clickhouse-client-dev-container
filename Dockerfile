@@ -12,6 +12,7 @@ RUN apt-get update -q \
     gnupg=2.4.* \
     wget=1.25.* \
     locales=2.4* \
+    neovim \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
@@ -30,7 +31,11 @@ RUN useradd -m -u 1000 -G sudo -s /bin/bash chuser \
     && chmod 0440 /etc/sudoers.d/chuser
 
 USER chuser
-ENV HOME=/home/chuser TERM=xterm-256color
+ENV HOME=/home/chuser TERM=xterm-256color EDITOR=nvim
+
+RUN mkdir -p "$HOME/.config/nvim"
+
+COPY --chown=chuser --chmod=744 ./nvim/.config/nvim/init.lua $HOME/.config/nvim/init.lua
 
 SHELL ["/bin/bash", "-c"]
 
