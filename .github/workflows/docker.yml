@@ -6,7 +6,7 @@ on:
       - "*"
 
 env:
-  IMAGE_NAME: ${{ vars.YC_REGISTRY_ID }}/${{ github.repository }}
+  IMAGE_NAME: ${{ vars.YC_REGISTRY_ID }}/${{ github.event.repository.name }}
   REGISTRY: cr.yandex
 
 jobs:
